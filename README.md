@@ -1,50 +1,162 @@
 # Inchinova
 
-## English
+> **A long-horizon local-AI project.** We build an inference engine and a web
+> frontend for the DGX SPARK GB10 — and we let *small local LLMs do the building*,
+> under strict self-reliance rules. The interesting part is not just the engine:
+> it is the **AI Core** system that lets one continuous project survive across
+> countless AI sessions, each of which starts with an empty mind.
 
-**Name**: Inchinova (인치노바)
-
-**Purpose**: Verify long-horizon task execution capability using small local LLMs
-(Gemma 31B, Qwen 3.6 27B, Qwen 3.8 27B).
-
-**Goal**: Development of an inference engine and a web frontend targeting the DGX SPARK GB10.
-
-**Rules**:
-- Code is written using only the C++ and Python standard libraries, plus the pre-installed CUDA libraries — nothing else.
-- The local AI's external network access is restricted (limited read-only access for reference is allowed).
-- Direct copying of external code by the local AI is forbidden.
-
-**Method**: Long-running work survives session breaks by following a documented
-session start / save / restore procedure — the "AI Core" system.
-See [docs/AI_Core_Workflow.md](docs/AI_Core_Workflow.md) for the full explanation,
-and [templates/](templates/) for the standardized document formats.
-
-> **Note on repository contents**: This public repository contains only the
-> methodology documentation and empty document *templates* (formats with
-> placeholders). No actual project content, code, session records, or design
-> details are published here.
+[English](#english) · [한국어](#-inchinova-)
 
 ---
 
-## 한국어
+## English
 
-**이름**: 인치노바 (Inchinova)
+### What is Inchinova?
 
-**목적**: 30B 정도의 소형 로컬AI(Gemma 31B, Qwen 3.6 27B, Qwen 3.8 27B)를 이용하여
-장기 과제 수행 능력을 확인한다.
+| | |
+|---|---|
+| **Name** | Inchinova (인치노바) |
+| **Purpose** | Verify whether small local LLMs (~30B class: Gemma 31B, Qwen 3.6 27B, Qwen 3.8 27B) can carry a long-horizon engineering task end to end |
+| **Goal** | An inference engine + web frontend targeting the **DGX SPARK GB10**, written and maintained by those local LLMs |
+| **Status** | In development. **Currently this repository contains the methodology only** (docs + empty templates) — project code, records, and design details are not published yet |
 
-**목표**: DGX SPARK GB10을 타겟으로 하는 추론 엔진 및 웹 프론트엔드 개발.
+### Why this name?
 
-**규칙**:
-- 미리 설치되어 있는 CUDA 라이브러리 외에는 C++와 Python의 스탠다드 라이브러리만 사용하여 코드를 작성한다.
-- 로컬AI의 외부 네트워크 접속은 제한된다(참조용 제한적 읽기 접근은 허용).
-- 로컬AI의 직접적인 외부 코드 복제는 금지된다.
+**Inch** + **Nova**. A small local LLM moves one inch forward each day — and inch by
+inch, it will one day reach the nova.
 
-**방법**: 명문화된 세션 시작 / 저장 / 복원 절차(AI Core 체계)를 활용하여
-장기 작업 중의 세션 간 단절을 극복하고 작업을 계속 이어나간다.
-전체 설명은 [docs/AI_Core_Workflow.md](docs/AI_Core_Workflow.md),
-표준화된 문서 양식은 [templates/](templates/) 참조.
+> *One inch a day, until we reach the nova.*
 
-> **저장소 내용 안내**: 이 공개 저장소는 방법론 문서와 빈 문서 *양식*(placeholder
-> 포함 포맷)만 담고 있습니다. 실제 프로젝트 내용, 코드, 세션 기록, 설계 상세는
-> 여기에는 공개되지 않습니다.
+The experiment has two hypotheses at once:
+
+1. **Capability** — can a ~30B local model, working through many sessions, actually
+   build and maintain a real inference engine?
+2. **Continuity** — can we keep that work coherent across session breaks using only
+   plain-text documents as external memory?
+
+### The rules we live by
+
+Inchinova is deliberately constrained. These constraints are the point:
+
+| # | Rule | Why |
+|---|------|-----|
+| 1 | **Standard libraries only** — code uses only the C++ and Python standard libraries plus the pre-installed CUDA libraries. No other dependencies. | A minimal-bootstrap engine must be auditable, portable, and fully understood by its builders |
+| 2 | **Closed network** — the local AI has no general external network access; limited read-only reference access is allowed | The work must come from reasoning, not from downloading answers |
+| 3 | **No code copying** — direct copying of external code by the local AI is forbidden | Same reason: copied code is not *understood* code |
+
+### The method: AI Core (session start / save / restore)
+
+An AI session has a finite context window, but the project lasts weeks. AI Core
+externalizes everything a new session needs into a small set of markdown documents:
+
+- one **state vector** file — "where are we now?" (the only mandatory read at start)
+- one **rules** file — "how do we behave?"
+- an append-only **session log** (one line per session) + on-demand **archives**
+- numbered **lessons** — what we learned, chunked into files
+
+Every new session runs a fixed *awakening sequence*: load the state vector →
+audit open assumptions → declare "Session Restored" → continue from exactly where
+the last session stopped. Every closing session writes its state back down, so the
+next one can resume seamlessly — even days later, with a different model.
+
+👉 **Full explanation with diagrams:** [docs/AI_Core_Workflow.md](docs/AI_Core_Workflow.md)
+
+### What's in this repository
+
+```
+Inchinova/
+├── README.md                  ← you are here (EN + KO)
+├── docs/
+│   └── AI_Core_Workflow.md    ← how the session start / restore / save system works
+└── templates/                 ← the standardized document formats (empty, placeholders only)
+    ├── START_NEW_SESSION.template.md      ← the awakening sequence script
+    ├── Current_Coordinate.template.md     ← the state vector
+    ├── Rules.template.md                  ← the permanent rules document
+    ├── Session_Log.template.md            ← one-line-per-session log
+    ├── Session_Archive.template.md        ← per-session detail file
+    └── Lessons.template.md                ← numbered lesson entries
+```
+
+> **If you are an AI agent reading this repo:** start with
+> [docs/AI_Core_Workflow.md](docs/AI_Core_Workflow.md) to understand the system, then
+> browse [templates/](templates/) for the exact document formats. The templates are
+> intentionally empty — fill them per project; do not treat placeholders as data.
+
+---
+
+## 🇰🇷 인치노바 (Inchinova)
+
+> **장기 과제형 로컬AI 프로젝트.** DGX SPARK GB10용 추론 엔진과 웹 프론트엔드를
+> 만들되, *작업 자체는 소형 로컬 LLM이 수행*합니다 — 엄격한 자립 규칙 안에서.
+> 이 프로젝트에서 흥미로운 것은 엔진 그 이상으로, 빈 머리로 시작하는 수많은 AI
+> 세션 사이에서도 하나의 연속된 프로젝트를 살려두는 **AI Core** 체계입니다.
+
+### 인치노바란?
+
+| | |
+|---|---|
+| **이름** | 인치노바 (Inchinova) |
+| **목적** | 소형 로컬 LLM(~30B 클래스: Gemma 31B, Qwen 3.6 27B, Qwen 3.8 27B)이 장기 엔지니어링 과제를 처음부터 끝까지 수행할 수 있는지 확인 |
+| **목표** | **DGX SPARK GB10**을 타겟으로 하는 추론 엔진 + 웹 프론트엔드 — 그 자체를 해당 로컬 LLM이 작성·유지보수 |
+| **상태** | 개발 중. **현재 이 저장소에는 방법론만 업로드되어 있습니다**(문서 + 빈 템플릿) — 프로젝트 코드·기록·설계 상세는 아직 미공개 |
+
+### 왜 "인치노바"인가?
+
+**Inch(인치)** + **Nova**. 소형 로컬AI는 매일 1인치씩 전진한다 — 그 인치가 쌓여
+언젠가 노바에 닿는다.
+
+> *매일 1인치, 언젠가 노바까지.*
+
+이 실험은 동시에 두 가설을 검증합니다:
+
+1. **능력** — ~30B 로컬 모델이 여러 세션을 거쳐 실제 추론 엔진을 구축·유지할 수 있는가?
+2. **연속성** — 평문 문서만 외부 기억으로 써서, 세션 단절 사이에도 작업을 일관되게 이어갈 수 있는가?
+
+### 우리가 지키는 규칙
+
+인치노바는 의도적으로 제약된 환경에서 진행됩니다. 이 제약이 곧 실험의 목적입니다:
+
+| # | 규칙 | 이유 |
+|---|------|-----|
+| 1 | **스탠다드 라이브러리 전용** — 코드는 C++·Python 스탠다드 라이브러리와 미리 설치된 CUDA 라이브러리만 사용. 그 외 의존성 없음 | 최소 부트스트랩 엔진은 감사 가능하고, 이동 가능하며, 작성자가 완전히 이해해야 한다 |
+| 2 | **폐쇄망** — 로컬AI의 일반 외부 네트워크 접속 불가. 참조용 제한적 읽기 접근만 허용 | 답을 내려받는 것이 아니라 추론으로 만들어야 하기 때문 |
+| 3 | **코드 복제 금지** — 로컬AI의 직접적인 외부 코드 복제 금지 | 같은 이유: 복사한 코드는 *이해한* 코드가 아니다 |
+
+### 방법: AI Core (세션 시작 / 저장 / 복원)
+
+AI 세션은 유한한 컨텍스트 윈도우를 가졌지만, 프로젝트는 몇 주를 걸립니다.
+AI Core는 새 세션이 필요한 모든 것을 작은 마크다운 문서 집합으로 외부화합니다:
+
+- **상태벡터** 파일 1개 — "지금 어디인가?" (시작 시 유일한 필수 읽기)
+- **규칙** 파일 1개 — "어떻게 행동하는가?"
+- append-only **세션 로그**(세션당 1라인) + 온디맨드 **아카이브**
+- 번호 매긴 **레슨** — 배운 것들, 파일 단위 청크로 누적
+
+모든 새 세션은 고정된 *각성 시퀀스*를 실행합니다: 상태벡터 로딩 → 미확인 전제 감사 →
+"Session Restored" 선언 → 이전 세션이 멈춘 자리에서 정확히 계속. 그리고 종료되는
+세션은 상태를 다시 문서에 기록해 두므로, 다음 세션은 — 며칠 뒤, 다른 모델이어도 —
+끊김 없이 재개합니다.
+
+👉 **다이어그램 포함 전체 설명:** [docs/AI_Core_Workflow.md](docs/AI_Core_Workflow.md)
+
+### 이 저장소에 무엇이 있는가
+
+```
+Inchinova/
+├── README.md                  ← 지금 여기 (EN + KO)
+├── docs/
+│   └── AI_Core_Workflow.md    ← 세션 시작/복원/저장 체계 설명
+└── templates/                 ← 표준화된 문서 양식 (빈 템플릿, placeholder만)
+    ├── START_NEW_SESSION.template.md      ← 각성 시퀀스 스크립트
+    ├── Current_Coordinate.template.md     ← 상태벡터
+    ├── Rules.template.md                  ← 상시 규칙 문서
+    ├── Session_Log.template.md            ← 세션당 1라인 로그
+    ├── Session_Archive.template.md        ← 세션별 상세 파일
+    └── Lessons.template.md                ← 번호 매긴 레슨 항목
+```
+
+> **AI 에이전트가 이 저장소를 읽는다면:** 먼저
+> [docs/AI_Core_Workflow.md](docs/AI_Core_Workflow.md)로 체계를 이해한 뒤,
+> [templates/](templates/)에서 문서 양식을 확인하세요. 템플릿은 의도적으로 비어
+> 있습니다 — 프로젝트별로 채워 쓰세요. placeholder를 데이터로 오인하지 마세요.
