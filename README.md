@@ -6,7 +6,7 @@
 > it is the **AI Core** system that lets one continuous project survive across
 > countless AI sessions, each of which starts with an empty mind.
 
-[English](#english) · [한국어](#-inchinova-)
+[English](#english) · [한국어](#인치노바-inchinova)
 
 ---
 
