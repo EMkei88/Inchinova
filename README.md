@@ -6,7 +6,7 @@
 > it is the **AI Core** system that lets one continuous project survive across
 > countless AI sessions, each of which starts with an empty mind.
 
-[English](#english) · [한국어](#인치노바-inchinova)
+[English](#english) · [한국어](#korean)
 
 ---
 
@@ -85,6 +85,7 @@ Inchinova/
 
 ---
 
+<a id="korean"></a>
 ## 🇰🇷 인치노바 (Inchinova)
 
 > **장기 프로젝트형 로컬 AI 실험.** DGX SPARK GB10용 추론 엔진과 웹 프론트엔드를
@@ -161,3 +162,7 @@ Inchinova/
 > [templates/](templates/)에서 문서 양식을 확인하세요. 템플릿은 의도적으로 비어
 > 있습니다 — 프로젝트별로 채워 쓰세요. 플레이스홀더(빈 자리 표시자)를 실제
 > 데이터로 오인하지 마세요.
+
+---
+
+**License**: [MIT](LICENSE)
