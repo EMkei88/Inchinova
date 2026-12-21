@@ -62,13 +62,26 @@ next one can resume seamlessly — even days later, with a different model.
 
 👉 **Full explanation with diagrams:** [docs/AI_Core_Workflow.md](docs/AI_Core_Workflow.md)
 
+### Hardware notes: building kernels for the GB10
+
+Writing kernels for the GB10 is not the same as writing them for an
+H100 or B200. [docs/GB10_sm121_Kernel_Notes.md](docs/GB10_sm121_Kernel_Notes.md)
+records only the structural facts we verified on our own node —
+`sm_121a` instruction availability (warp-level `mma.sync` only;
+`wgmma` and Tensor Memory are unavailable), the 48 KB / 99 KB
+shared-memory rules, and TMA / `cp.async` / L2-prefetch control
+mechanisms. A Korean version is linked from the top of the
+document.
+
 ### What's in this repository
 
 ```
 Inchinova/
 ├── README.md                  ← you are here (EN + KO)
 ├── docs/
-│   └── AI_Core_Workflow.md    ← how the session start / restore / save system works
+│   ├── AI_Core_Workflow.md    ← how the session start / restore / save system works
+│   ├── GB10_sm121_Kernel_Notes.md      ← GB10 (sm_121) hardware facts & kernel construction (EN)
+│   └── GB10_sm121_Kernel_Notes.ko.md   ← same, Korean version
 └── templates/                 ← the standardized document formats (empty, placeholders only)
     ├── START_NEW_SESSION.template.md      ← the awakening sequence script
     ├── Current_Coordinate.template.md     ← the state vector
@@ -141,13 +154,24 @@ AI Core는 새 세션이 필요한 모든 것을 작은 마크다운 문서 집�
 
 👉 **다이어그램 포함 전체 설명:** [docs/AI_Core_Workflow.md](docs/AI_Core_Workflow.md)
 
+### 하드웨어 노트: GB10용 커널 제작
+
+GB10용 커널은 H100이나 B200용 커널과 다르게 써야 한다.
+[docs/GB10_sm121_Kernel_Notes.ko.md](docs/GB10_sm121_Kernel_Notes.ko.md)는
+자체 노드에서 직접 확인한 구조적 사실만 기록한다 — `sm_121a` 명령어
+가용성(warp-level `mma.sync`만 가능, `wgmma`와 Tensor Memory는 불가),
+48 KB / 99 KB shared memory 규칙, 그리고 TMA / `cp.async` / L2 prefetch
+제어 메커니즘. 영문 버전은 문서 상단에서 연결된다.
+
 ### 이 저장소에 무엇이 있는가
 
 ```
 Inchinova/
 ├── README.md                  ← 지금 여기 (EN + KO)
 ├── docs/
-│   └── AI_Core_Workflow.md    ← 세션 시작/복원/저장 체계 설명
+│   ├── AI_Core_Workflow.md    ← 세션 시작/복원/저장 체계 설명
+│   ├── GB10_sm121_Kernel_Notes.md      ← GB10 (sm_121) 하드웨어 사실과 커널 제작 노트 (영문)
+│   └── GB10_sm121_Kernel_Notes.ko.md   ← 동일 내용, 한국어 버전
 └── templates/                 ← 표준화된 문서 양식 (빈 템플릿, placeholder만)
     ├── START_NEW_SESSION.template.md      ← 각성 시퀀스 스크립트
     ├── Current_Coordinate.template.md     ← 상태벡터
