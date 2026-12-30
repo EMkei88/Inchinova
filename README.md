@@ -81,6 +81,7 @@ Inchinova/
 │   ├── INDEX.md                       ← index of all documents in this folder
 │   ├── AI_Core_Workflow.md            ← how the session start / restore / save system works
 │   ├── Verification_Protocol.md       ← P0–P5 self-verification gates (EN)
+│   ├── Selected_Lessons.md            ← curated digest of 24 lessons (EN)
 │   ├── GB10_sm121_Kernel_Notes.md     ← GB10 (sm_121) hardware facts & kernel construction (EN)
 │   ├── GB10_sm121_Kernel_Notes.ko.md  ← same, Korean version
 │   └── GB10_Control_Surface.md        ← block-scale MMA, scheduling, measured ceilings (EN)
@@ -173,6 +174,7 @@ Inchinova/
 │   ├── INDEX.md                       ← 이 폴더의 문서 인덱스
 │   ├── AI_Core_Workflow.md            ← 세션 시작/복원/저장 체계 설명
 │   ├── Verification_Protocol.md       ← P0–P5 자기 검증 게이트 (영문)
+│   ├── Selected_Lessons.md            ← 선별 레슨 다이제스트 24건 (영문)
 │   ├── GB10_sm121_Kernel_Notes.md     ← GB10 (sm_121) 하드웨어 사실과 커널 제작 노트 (영문)
 │   ├── GB10_sm121_Kernel_Notes.ko.md  ← 동일 내용, 한국어 버전
 │   └── GB10_Control_Surface.md        ← block-scale MMA, 스케줄링, 실측 천장 (영문)

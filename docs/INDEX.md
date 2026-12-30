@@ -16,6 +16,7 @@ originals where they exist.
 | Document | What it covers |
 |---|---|
 | [Verification_Protocol.md](Verification_Protocol.md) | P0–P5 self-verification gates: environment-blame, negative conclusions, confidence taxonomy, measurement validation, periodic re-verification |
+| [Selected_Lessons.md](Selected_Lessons.md) | Curated digest of 24 lessons: hardware facts, verification failures, performance and memory, integration pitfalls (EN) |
 
 ## Hardware (GB10 / sm_121)
 
