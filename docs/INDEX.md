@@ -21,9 +21,9 @@ originals where they exist.
 
 | Document | What it covers |
 |---|---|
-| [GB10_sm121_Kernel_Notes.md](GB10_sm121_Kernel_Notes.md) | Hardware facts and kernel-construction rules (EN) |
+| [GB10_sm121_Kernel_Notes.md](GB10_sm121_Kernel_Notes.md) | Hardware facts and kernel-construction rules (EN). `sm_121a` instruction availability (warp-level `mma.sync` only; `wgmma` and Tensor Memory are unavailable), the 48 KB / 99 KB shared-memory rules, and TMA / `cp.async` / L2-prefetch control mechanisms — verified on our own node |
 | [GB10_sm121_Kernel_Notes.ko.md](GB10_sm121_Kernel_Notes.ko.md) | Same, Korean version |
-| [GB10_Control_Surface.md](GB10_Control_Surface.md) | Block-scale MMA selector semantics, scheduling mechanisms, instruction-level ceilings (EN) |
+| [GB10_Control_Surface.md](GB10_Control_Surface.md) | The control surface beyond those basics (EN): block-scale MMA selector semantics (1X/2X/4X, byte-id/thread-id), scheduling mechanisms (PDL, thread-block clusters), and instruction-level ceilings measured under stated clock caps |
 
 ## Tools
 

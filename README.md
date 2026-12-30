@@ -8,6 +8,8 @@
 
 [English](#english) · [한국어](#korean)
 
+📚 **Documentation index:** [docs/INDEX.md](docs/INDEX.md) — every document in this repository, in reading order.
+
 ---
 
 ## English
@@ -65,16 +67,10 @@ next one can resume seamlessly — even days later, with a different model.
 ### Hardware notes: building kernels for the GB10
 
 Writing kernels for the GB10 is not the same as writing them for an
-H100 or B200. [docs/GB10_sm121_Kernel_Notes.md](docs/GB10_sm121_Kernel_Notes.md)
-records only the structural facts we verified on our own node —
-`sm_121a` instruction availability (warp-level `mma.sync` only;
-`wgmma` and Tensor Memory are unavailable), the 48 KB / 99 KB
-shared-memory rules, and TMA / `cp.async` / L2-prefetch control
-mechanisms. A Korean version is linked from the top of the
-document. The control surface beyond those basics — block-scale MMA
-selector semantics, scheduling mechanisms, and instruction-level
-ceilings — is covered in
-[docs/GB10_Control_Surface.md](docs/GB10_Control_Surface.md).
+H100 or B200. The hardware documentation lives in
+[docs/INDEX.md](docs/INDEX.md) under **Hardware** — facts verified on
+our own node, from warp-level `mma.sync` availability to block-scale
+MMA selector semantics and measured instruction ceilings.
 
 ### What's in this repository
 
@@ -166,14 +162,7 @@ AI Core는 새 세션이 필요한 모든 것을 작은 마크다운 문서 집�
 
 ### 하드웨어 노트: GB10용 커널 제작
 
-GB10용 커널은 H100이나 B200용 커널과 다르게 써야 한다.
-[docs/GB10_sm121_Kernel_Notes.ko.md](docs/GB10_sm121_Kernel_Notes.ko.md)는
-자체 노드에서 직접 확인한 구조적 사실만 기록한다 — `sm_121a` 명령어
-가용성(warp-level `mma.sync`만 가능, `wgmma`와 Tensor Memory는 불가),
-48 KB / 99 KB shared memory 규칙, 그리고 TMA / `cp.async` / L2 prefetch
-제어 메커니즘. 영문 버전은 문서 상단에서 연결된다. 그 외의 제어면
-(block-scale MMA 선택자 의미론, 스케줄링 메커니즘, 실측 천장)은
-[docs/GB10_Control_Surface.md](docs/GB10_Control_Surface.md)(영문)에 있다.
+GB10용 커널 작성 방식은 H100이나 B200과는 다릅니다. 하드웨어 관련 문서는 [docs/INDEX.md](docs/INDEX.md)의 Hardware 항목 아래에서 확인하실 수 있으며, 워프 수준의 mma.sync 가용성부터 블록 규모의 MMA 셀렉터 시맨틱, 측정된 명령어 상한선에 이르기까지 모든 내용은 자체 노드에서 직접 검증되었습니다.
 
 ### 이 저장소에 무엇이 있는가
 
