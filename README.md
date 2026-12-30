@@ -71,7 +71,10 @@ records only the structural facts we verified on our own node —
 `wgmma` and Tensor Memory are unavailable), the 48 KB / 99 KB
 shared-memory rules, and TMA / `cp.async` / L2-prefetch control
 mechanisms. A Korean version is linked from the top of the
-document.
+document. The control surface beyond those basics — block-scale MMA
+selector semantics, scheduling mechanisms, and instruction-level
+ceilings — is covered in
+[docs/GB10_Control_Surface.md](docs/GB10_Control_Surface.md).
 
 ### What's in this repository
 
@@ -79,9 +82,16 @@ document.
 Inchinova/
 ├── README.md                  ← you are here (EN + KO)
 ├── docs/
-│   ├── AI_Core_Workflow.md    ← how the session start / restore / save system works
-│   ├── GB10_sm121_Kernel_Notes.md      ← GB10 (sm_121) hardware facts & kernel construction (EN)
-│   └── GB10_sm121_Kernel_Notes.ko.md   ← same, Korean version
+│   ├── INDEX.md                       ← index of all documents in this folder
+│   ├── AI_Core_Workflow.md            ← how the session start / restore / save system works
+│   ├── Verification_Protocol.md       ← P0–P5 self-verification gates (EN)
+│   ├── GB10_sm121_Kernel_Notes.md     ← GB10 (sm_121) hardware facts & kernel construction (EN)
+│   ├── GB10_sm121_Kernel_Notes.ko.md  ← same, Korean version
+│   └── GB10_Control_Surface.md        ← block-scale MMA, scheduling, measured ceilings (EN)
+├── tools/
+│   └── clock-limits/                  ← GPU/CPU clock caps for thermal stability
+│       ├── USAGE.md
+│       └── limit_cpu_freq_safe.sh
 └── templates/                 ← the standardized document formats (empty, placeholders only)
     ├── START_NEW_SESSION.template.md      ← the awakening sequence script
     ├── Current_Coordinate.template.md     ← the state vector
@@ -161,7 +171,9 @@ GB10용 커널은 H100이나 B200용 커널과 다르게 써야 한다.
 자체 노드에서 직접 확인한 구조적 사실만 기록한다 — `sm_121a` 명령어
 가용성(warp-level `mma.sync`만 가능, `wgmma`와 Tensor Memory는 불가),
 48 KB / 99 KB shared memory 규칙, 그리고 TMA / `cp.async` / L2 prefetch
-제어 메커니즘. 영문 버전은 문서 상단에서 연결된다.
+제어 메커니즘. 영문 버전은 문서 상단에서 연결된다. 그 외의 제어면
+(block-scale MMA 선택자 의미론, 스케줄링 메커니즘, 실측 천장)은
+[docs/GB10_Control_Surface.md](docs/GB10_Control_Surface.md)(영문)에 있다.
 
 ### 이 저장소에 무엇이 있는가
 
@@ -169,9 +181,16 @@ GB10용 커널은 H100이나 B200용 커널과 다르게 써야 한다.
 Inchinova/
 ├── README.md                  ← 지금 여기 (EN + KO)
 ├── docs/
-│   ├── AI_Core_Workflow.md    ← 세션 시작/복원/저장 체계 설명
-│   ├── GB10_sm121_Kernel_Notes.md      ← GB10 (sm_121) 하드웨어 사실과 커널 제작 노트 (영문)
-│   └── GB10_sm121_Kernel_Notes.ko.md   ← 동일 내용, 한국어 버전
+│   ├── INDEX.md                       ← 이 폴더의 문서 인덱스
+│   ├── AI_Core_Workflow.md            ← 세션 시작/복원/저장 체계 설명
+│   ├── Verification_Protocol.md       ← P0–P5 자기 검증 게이트 (영문)
+│   ├── GB10_sm121_Kernel_Notes.md     ← GB10 (sm_121) 하드웨어 사실과 커널 제작 노트 (영문)
+│   ├── GB10_sm121_Kernel_Notes.ko.md  ← 동일 내용, 한국어 버전
+│   └── GB10_Control_Surface.md        ← block-scale MMA, 스케줄링, 실측 천장 (영문)
+├── tools/
+│   └── clock-limits/                  ← 발열 안정화를 위한 GPU/CPU 클록 상한
+│       ├── USAGE.md
+│       └── limit_cpu_freq_safe.sh
 └── templates/                 ← 표준화된 문서 양식 (빈 템플릿, placeholder만)
     ├── START_NEW_SESSION.template.md      ← 각성 시퀀스 스크립트
     ├── Current_Coordinate.template.md     ← 상태벡터
